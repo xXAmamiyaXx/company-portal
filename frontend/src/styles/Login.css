@@ -1,0 +1,129 @@
+/* =======================
+   LOGIN PAGE STYLING
+   ======================= */
+
+/* Main container to center the form */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100vw;
+  background-color: var(--primary);
+  transition: background-color 0.3s ease;
+}
+
+/* The login form box */
+.login-form {
+  background: #fff;
+  color: #000;
+  padding: 2rem 2.5rem;
+  border-radius: 14px;
+  width: 350px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Header logo and title */
+.logIn-header h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  color: black;
+  font-weight: 700;
+}
+
+/* Form inputs and select */
+.login-form select,
+.login-form input {
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+  background-color: white;
+  color: black;
+}
+
+.login-form select {
+  font-weight: bold;
+}
+
+.login-form select:focus,
+.login-form input:focus {
+  border-color: var(--primary);
+}
+
+/* Login button */
+.login-form button {
+  background-color: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 0.7rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: background-color 0.25s ease, transform 0.15s ease;
+}
+
+.login-form button:hover {
+  background-color: var(--accent);
+  color: #000;
+  transform: translateY(-2px);
+}
+
+/* Error message */
+.error {
+  color: red;
+  font-size: 0.9rem;
+  text-align: center;
+  margin-top: -5px;
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+  .login-form {
+    width: 90%;
+    padding: 1.5rem;
+  }
+
+  .logIn-header {
+    flex-direction: column;
+  }
+
+  .logIn-header h2 {
+    font-size: 1.2rem;
+  }
+}
+
+
+/* Password input with toggle */
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrapper input {
+  width: 100%;
+  padding-right: 2.5rem; /* space for eye icon */
+}
+
+.toggle-password {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #555;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.toggle-password:hover {
+  color: var(--primary);
+}
+

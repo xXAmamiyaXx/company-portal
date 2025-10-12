@@ -1,0 +1,242 @@
+/* ============================
+   DASHBOARD WITH PUSH SIDEBAR
+   ============================ */
+
+body {
+  background-color: #f9f9f9;
+  overflow-x: hidden;
+}
+
+/* Header - fixed full width */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--primary);
+  color: #fff;
+  padding: 0.75rem 1.5rem;
+  height: 60px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.3s ease;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* ===== MENU BUTTON (Hamburger icon) ===== */
+.menu-btn {
+  background: none;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-size: 1.6rem;
+  cursor: pointer;
+  padding: 0.4rem;
+  border-radius: 6px;
+  transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+/* 🧹 Remove all outlines and borders on click/focus */
+.menu-btn:focus,
+.menu-btn:active {
+  outline: none;
+  border: none;
+  box-shadow: none;
+}
+
+/* 🔥 Hover feedback */
+.menu-btn:hover {
+  color: var(--accent);
+  transform: scale(1.05);
+}
+
+/* ✅ Optional: accessible focus ring for keyboard users only */
+.menu-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.header h1 {
+  font-size: 1.25rem;
+  margin: 0;
+  font-weight: bold;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logout-btn {
+  background-color: #fff;
+  color: var(--primary);
+  border: none;
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.2s ease;
+}
+
+.logout-btn:hover {
+  background-color: var(--accent);
+  color: #000;
+}
+
+/* Sidebar */
+.sidebar {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  height: calc(100vh - 60px);
+  width: 260px;
+  background-color: #1e1e1e;
+  color: #fff;
+  padding: 1.5rem;
+  overflow-y: auto;
+  transform: translateX(-260px);
+  transition: transform 0.3s ease;
+  z-index: 150;
+}
+
+.sidebar.visible {
+  transform: translateX(0);
+}
+
+.sidebar h4 {
+  margin-top: 1rem;
+  font-size: 1rem;
+  font-weight: bold;
+  color: var(--accent);
+  border-bottom: 1px solid #333;
+  padding-bottom: 0.3rem;
+}
+
+.sidebar .module p,
+.sidebar .module li {
+  color: #ccc;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.sidebar .module p:hover,
+.sidebar .module li:hover {
+  color: var(--accent);
+}
+
+/* ===== Sidebar Search Bar ===== */
+.sidebar-search {
+  margin-bottom: 1rem;
+}
+
+.sidebar-search input {
+  width: 100%;
+  padding: 0.5rem 0.7rem;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+  background-color: #2c2c2c;
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+.sidebar-search input::placeholder {
+  color: #aaa;
+}
+
+/* ===== Collapsible Modules ===== */
+.sidebar .module p {
+  color: #ccc;
+  cursor: pointer;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: color 0.2s ease;
+  padding: 10px;
+}
+
+.sidebar .module p:hover {
+  color: var(--accent);
+}
+
+/* Indented submodules */
+.submodule-list {
+  list-style: none;
+  margin: 0.3rem 0 0.8rem 1.5rem; /* indent level */
+  padding: 0;
+  border-left: 1px solid #333;
+  transition: max-height 0.3s ease;
+}
+
+.submodule-list li {
+  color: #aaa;
+  font-size: 0.9rem;
+  margin: 0.3rem 0;
+  padding-left: 0.5rem;
+  transition: color 0.2s ease;
+}
+
+.submodule-list li:hover {
+  color: var(--accent);
+}
+
+
+/* Main content */
+.main-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  margin-top: 60px; /* below header */
+  transition: margin-left 0.3s ease, width 0.3s ease;
+  width: 100vw;
+  color: black;
+  align-items: center;
+}
+
+.main-content p {
+    margin: auto;
+}
+
+.main-content .content-placeholder {
+    text-align: center;
+    color: #666;
+    font-size: 1.2rem;
+    border: 2px dashed #ccc;
+    padding: 2rem;
+    border-radius: 12px;
+    background-color: #f0f0f0;
+}
+
+/* When sidebar is open — push content */
+.dashboard.sidebar-open .main-content {
+  margin-left: 260px; /* push right */
+  width: 80vw;
+}
+
+/* Smooth behavior on large screens too */
+@media (min-width: 1025px) {
+  .sidebar {
+    transform: translateX(-260px);
+  }
+
+  .dashboard.sidebar-open .sidebar {
+    transform: translateX(0);
+  }
+}
+
+
+
+
+
+
