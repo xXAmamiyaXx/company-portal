@@ -11,29 +11,29 @@ class UserSeeder extends Seeder
 {
     public function run(): void
     {
-        $acme = Company::where('code', 'ACME')->first();
+        $alpha = Company::where('code', 'ALPHA')->first();
         $beta = Company::where('code', 'BETA')->first();
-        $omega = Company::where('code', 'OMEGA')->first();
+        $wayne = Company::where('code', 'WAYNE')->first();
 
         User::insert([
             // ACME USERS
             [
                 'username' => 'alice',
-                'email' => 'alice@acme.com',
+                'email' => 'alice@alpha.com',
                 'password' => Hash::make('password'),
                 'full_name' => 'Alice Johnson',
-                'company_id' => $acme->id,
+                'company_id' => $alpha->id,
                 'is_active' => true,
-                'role' => 'admin', // ✅ Admin for ACME
+                'role' => 'admin', // ✅ Admin for ALPHA
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
             [
                 'username' => 'dave',
-                'email' => 'dave@acme.com',
+                'email' => 'dave@alpha.com',
                 'password' => Hash::make('password'),
                 'full_name' => 'Dave Lee',
-                'company_id' => $acme->id,
+                'company_id' => $alpha->id,
                 'is_active' => true,
                 'role' => 'user', // Regular user
                 'created_at' => now(),
@@ -64,13 +64,13 @@ class UserSeeder extends Seeder
                 'updated_at' => now(),
             ],
 
-            // OMEGA USERS
+            // WAYNE USERS
             [
                 'username' => 'carol',
-                'email' => 'carol@omega.com',
+                'email' => 'carol@wayne.com',
                 'password' => Hash::make('password'),
                 'full_name' => 'Carol White',
-                'company_id' => $omega->id,
+                'company_id' => $wayne->id,
                 'is_active' => true,
                 'role' => 'admin', // ✅ Admin for OMEGA
                 'created_at' => now(),
@@ -78,10 +78,10 @@ class UserSeeder extends Seeder
             ],
             [
                 'username' => 'frank',
-                'email' => 'frank@omega.com',
+                'email' => 'frank@wayne.com',
                 'password' => Hash::make('password'),
                 'full_name' => 'Frank Miller',
-                'company_id' => $omega->id,
+                'company_id' => $wayne->id,
                 'is_active' => true,
                 'role' => 'user',
                 'created_at' => now(),

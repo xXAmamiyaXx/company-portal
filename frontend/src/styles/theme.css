@@ -2,17 +2,39 @@
    GLOBAL THEME VARIABLES
    ============================ */
 
-/* Default theme (fallback before login or if company color not loaded) */
+/* Default theme (before login or fallback) */
 :root {
-  --primary: #3490dc; /* default blue */
-  --accent: #ffcc00;  /* default gold accent */
+  --primary: #0d1b2a; /* dark blue */
+  --accent: #b68f0d;  /* gold */
+  --text: #f5f5f5;
+  --bg: #0a0a0a;
+}
+
+/* Company-specific theme overrides */
+:root[data-company="BLUECORP"] {
+  --primary: #0d1b2a; /* dark blue */
+  --accent: #e6c200;
+}
+
+:root[data-company="GREENTECH"] {
+  --primary: #003d2e; /* dark green */
+  --accent: #a8c686;
+}
+
+:root[data-company="GOLDEX"] {
+  --primary: #1a120b; /* blackish background */
+  --accent: #d4af37; /* rich gold */
+}
+
+:root[data-company="BLACKSTONE"] {
+  --primary: #000000; /* pure black */
+  --accent: #444; /* metallic gray tone */
 }
 
 /* ============================
    GLOBAL ELEMENT STYLES
    ============================ */
 
-/* Reset and global font setup */
 * {
   margin: 0;
   padding: 0;
@@ -21,49 +43,47 @@
 
 body {
   font-family: "Inter", "Segoe UI", Arial, sans-serif;
-  background-color: var(--primary);
-  color: #fff;
+  background-color: var(--bg, var(--primary));
+  color: var(--text);
   min-height: 100vh;
   transition: background-color 0.3s ease, color 0.3s ease;
   width: 100vw;
 }
 
-/* Links inherit accent color */
+/* Links */
 a {
   color: var(--accent);
   text-decoration: none;
 }
-
 a:hover {
   text-decoration: underline;
 }
 
-/* Scrollbar styling for modern browsers */
+/* Scrollbar styling */
 ::-webkit-scrollbar {
   width: 8px;
 }
-
 ::-webkit-scrollbar-thumb {
-  background-color: var(--primary);
+  background-color: var(--accent);
   border-radius: 4px;
 }
 
-/* Utility class for accent color text */
+/* Accent text utility */
 .text-accent {
   color: var(--accent);
 }
 
-/* Utility for containers */
+/* Container utility */
 .container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 1rem;
 }
 
-/* Smooth theme transitions for global components */
+/* Smooth transitions */
 header,
 button,
 .sidebar,
 .login-form {
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }

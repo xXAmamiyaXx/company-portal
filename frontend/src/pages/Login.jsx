@@ -32,6 +32,9 @@ export default function LoginPage() {
       document.documentElement.style.setProperty("--primary", company.primary_color);
       document.documentElement.style.setProperty("--accent", company.accent_color || "#ffffff");
 
+      // Add this line to tag the <html> with the company code
+      document.documentElement.setAttribute("data-company", company.code);
+
       navigate("/dashboard");
     } catch (err) {
       setError("Invalid credentials or company mismatch.");
@@ -45,6 +48,7 @@ export default function LoginPage() {
           className="logIn-header"
           style={{
             display: "flex",
+            flexDirection: "column",
             alignItems: "center",
             justifyContent: "center",
             marginBottom: "20px",
@@ -52,11 +56,11 @@ export default function LoginPage() {
           }}
         >
           <img
-            src="https://cdn-icons-png.flaticon.com/512/8347/8347452.png"
+            src="https://cdn-icons-png.flaticon.com/512/7111/7111095.png"
             alt="Company Logo"
             className="logo"
-            width={60}
-            height={60}
+            width={70}
+            height={70}
           />
           <h2>Company Portal</h2>
         </div>

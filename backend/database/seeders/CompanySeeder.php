@@ -11,10 +11,10 @@ class CompanySeeder extends Seeder
     {
         Company::insert([
             [
-                'name' => 'ACME Corporation',
-                'code' => 'ACME',
-                'primary_color' => '#3490dc',
-                'accent_color' => '#ffcc00',
+                'name' => 'ALPHA Corporation',
+                'code' => 'ALPHA',
+                'primary_color' => '#1a518dff', // Dark Blue
+                'accent_color' => '#d4af37',  // Gold
                 'logo_url' => 'https://cdn-icons-png.flaticon.com/512/5137/5137769.png',
                 'created_at' => now(),
                 'updated_at' => now(),
@@ -22,18 +22,18 @@ class CompanySeeder extends Seeder
             [
                 'name' => 'BETA Industries',
                 'code' => 'BETA',
-                'primary_color' => '#28a745',
-                'accent_color' => '#ffffff',
+                'primary_color' => '#003d2e', // Dark Green
+                'accent_color' => '#a8c686',  // Light green accent
                 'logo_url' => 'https://cdn-icons-png.flaticon.com/512/9941/9941341.png',
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
             [
-                'name' => 'OMEGA Solutions',
-                'code' => 'OMEGA',
-                'primary_color' => '#6610f2',
-                'accent_color' => '#ffc107',
-                'logo_url' => 'https://cdn-icons-png.flaticon.com/512/7293/7293423.png',
+                'name' => 'WAYNE Enterprises',
+                'code' => 'WAYNE',
+                'primary_color' => '#000000', // Pure black
+                'accent_color' => '#bdb8b8ff',  // gray
+                'logo_url' => 'https://www.freepnglogos.com/uploads/w-letter-logo-png/w-letter-letter-designed-musiquedesign-brandcrowd-20.png',
                 'created_at' => now(),
                 'updated_at' => now(),
             ],

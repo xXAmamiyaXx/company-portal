@@ -1,10 +1,12 @@
 /* ============================
-   DASHBOARD WITH PUSH SIDEBAR
+   DASHBOARD - DARK COMPANY THEMES
    ============================ */
 
 body {
-  background-color: #f9f9f9;
+  background-color: #0a0a0a;
   overflow-x: hidden;
+  color: #f5f5f5;
+  transition: background-color 0.3s ease;
 }
 
 /* Header - fixed full width */
@@ -17,12 +19,13 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background-color: var(--primary);
-  color: #fff;
+  background: linear-gradient(90deg, var(--primary), #000);
+  color: var(--accent);
   padding: 0.75rem 1.5rem;
   height: 60px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-  transition: background-color 0.3s ease;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
+  border-bottom: 2px solid var(--accent);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .header-left {
@@ -36,12 +39,17 @@ body {
   background: none;
   border: none;
   outline: none;
-  color: #fff;
+  color: var(--accent);
   font-size: 1.6rem;
   cursor: pointer;
   padding: 0.4rem;
   border-radius: 6px;
-  transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.menu-btn:hover {
+  color: #fff;
+  transform: scale(1.1);
 }
 
 /* 🧹 Remove all outlines and borders on click/focus */
@@ -52,13 +60,6 @@ body {
   box-shadow: none;
 }
 
-/* 🔥 Hover feedback */
-.menu-btn:hover {
-  color: var(--accent);
-  transform: scale(1.05);
-}
-
-/* ✅ Optional: accessible focus ring for keyboard users only */
 .menu-btn:focus-visible {
   outline: none;
   box-shadow: 0 0 0 2px var(--accent);
@@ -68,8 +69,10 @@ body {
   font-size: 1.25rem;
   margin: 0;
   font-weight: bold;
+  color: var(--accent);
 }
 
+/* Right section (logout) */
 .header-right {
   display: flex;
   align-items: center;
@@ -77,11 +80,11 @@ body {
 }
 
 .logout-btn {
-  background-color: #fff;
-  color: var(--primary);
-  border: none;
-  padding: 0.4rem 0.9rem;
-  border-radius: 6px;
+  background-color: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
   cursor: pointer;
   font-weight: bold;
   transition: all 0.2s ease;
@@ -99,7 +102,8 @@ body {
   left: 0;
   height: calc(100vh - 60px);
   width: 260px;
-  background-color: #1e1e1e;
+  background-color: #0f0f0f;
+  border-right: 2px solid var(--accent);
   color: #fff;
   padding: 1.5rem;
   overflow-y: auto;
@@ -117,23 +121,27 @@ body {
   font-size: 1rem;
   font-weight: bold;
   color: var(--accent);
-  border-bottom: 1px solid #333;
+  border-bottom: 1px solid var(--accent);
   padding-bottom: 0.3rem;
 }
 
+/* Sidebar modules */
 .sidebar .module p,
 .sidebar .module li {
   color: #ccc;
   cursor: pointer;
   font-size: 0.95rem;
+  padding: 8px 0;
+  transition: color 0.2s ease, padding-left 0.2s ease;
 }
 
 .sidebar .module p:hover,
 .sidebar .module li:hover {
   color: var(--accent);
+  padding-left: 6px;
 }
 
-/* ===== Sidebar Search Bar ===== */
+/* Sidebar Search Bar */
 .sidebar-search {
   margin-bottom: 1rem;
 }
@@ -142,40 +150,24 @@ body {
   width: 100%;
   padding: 0.5rem 0.7rem;
   border-radius: 6px;
-  border: none;
+  border: 1px solid #222;
   outline: none;
-  background-color: #2c2c2c;
+  background-color: #1a1a1a;
   color: #fff;
   font-size: 0.95rem;
+  transition: border-color 0.2s ease;
 }
 
-.sidebar-search input::placeholder {
-  color: #aaa;
+.sidebar-search input:focus {
+  border-color: var(--accent);
 }
 
-/* ===== Collapsible Modules ===== */
-.sidebar .module p {
-  color: #ccc;
-  cursor: pointer;
-  font-size: 0.95rem;
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  transition: color 0.2s ease;
-  padding: 10px;
-}
-
-.sidebar .module p:hover {
-  color: var(--accent);
-}
-
-/* Indented submodules */
+/* Submodules */
 .submodule-list {
   list-style: none;
-  margin: 0.3rem 0 0.8rem 1.5rem; /* indent level */
+  margin: 0.3rem 0 0.8rem 1.5rem;
   padding: 0;
   border-left: 1px solid #333;
-  transition: max-height 0.3s ease;
 }
 
 .submodule-list li {
@@ -190,38 +182,51 @@ body {
   color: var(--accent);
 }
 
-
+/* Main content */
 /* Main content */
 .main-content {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  position: relative;
   padding: 2rem;
-  margin-top: 60px; /* below header */
+  margin-top: 60px;
   transition: margin-left 0.3s ease, width 0.3s ease;
   width: 100vw;
-  color: black;
-  align-items: center;
+  min-height: calc(100vh - 60px);
+  background: linear-gradient(to bottom right, #e2e2e2, #cfcfcf);
+  color: #111;
+  overflow: hidden;
 }
 
-.main-content p {
-    margin: auto;
-}
-
+/* Module content area */
 .main-content .content-placeholder {
-    text-align: center;
-    color: #666;
-    font-size: 1.2rem;
-    border: 2px dashed #ccc;
-    padding: 2rem;
-    border-radius: 12px;
-    background-color: #f0f0f0;
+  width: 100%;
+  height: 100vh;
+  margin: auto;
+  border: 2px dashed var(--accent);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  padding: 1.5rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
 }
 
-/* When sidebar is open — push content */
+/* Module title placement */
+.main-content .module-title {
+  position: absolute;
+  top: 1.5rem;
+  left: 2rem;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #222;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Sidebar open adjustment */
 .dashboard.sidebar-open .main-content {
-  margin-left: 260px; /* push right */
-  width: 80vw;
+  margin-left: 260px;
+  width: 82vw;
 }
 
 /* Smooth behavior on large screens too */
@@ -234,9 +239,3 @@ body {
     transform: translateX(0);
   }
 }
-
-
-
-
-
-

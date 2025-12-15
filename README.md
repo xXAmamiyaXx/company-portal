@@ -74,7 +74,7 @@ DB_HOST=db
 DB_PORT=5432
 DB_DATABASE=company_portal
 DB_USERNAME=postgres
-DB_PASSWORD=bangusDevs2025
+DB_PASSWORD=samplepass
 
 SANCTUM_STATEFUL_DOMAINS=localhost:3000
 SESSION_DOMAIN=localhost
@@ -163,7 +163,7 @@ services:
     image: postgres:15-alpine
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: bangusDevs2025
+      POSTGRES_PASSWORD: samplepass
       POSTGRES_DB: company_portal
     volumes:
       - db_data:/var/lib/postgresql/data
@@ -178,7 +178,7 @@ services:
       DB_PORT: 5432
       DB_DATABASE: company_portal
       DB_USERNAME: postgres
-      DB_PASSWORD: bangusDevs2025
+      DB_PASSWORD: samplepass
       SANCTUM_STATEFUL_DOMAINS: localhost:3000
       SESSION_DOMAIN: localhost
     volumes:
@@ -248,7 +248,7 @@ docker compose up --build -d
 ### 2️⃣ Run Migrations & Seed
 
 ```bash
-docker exec -it tua_backend php artisan migrate:fresh --seed
+docker exec -it company_portal_app_backend php artisan migrate:fresh --seed
 ```
 
 ### 3️⃣ Access
@@ -278,33 +278,33 @@ docker exec -it tua_backend php artisan migrate:fresh --seed
 | ------------------- | -------------------------------------------------------------- |
 | Build & start       | `docker compose up --build -d`                                 |
 | Stop containers     | `docker compose down`                                          |
-| View logs           | `docker compose logs -f backend`                               |
-| Run migrations      | `docker exec -it tua_backend php artisan migrate --seed`       |
-| Reset DB            | `docker exec -it tua_backend php artisan migrate:fresh --seed` |
-| Clear Laravel cache | `docker exec -it tua_backend php artisan optimize:clear`       |
+| View logs           | `docker compose logs -f backend`                                             |
+| Run migrations      | `docker exec -it company_portal_app_backend php artisan migrate --seed`       |
+| Reset DB            | `docker exec -it company_portal_app_backend php artisan migrate:fresh --seed` |
+| Clear Laravel cache | `docker exec -it company_portal_app_backend php artisan optimize:clear`       |
 
 ---
 
 ## 🧠 Testing Scenarios
 
-| User  | Company | Role  | Expected View                              |
-| ----- | ------- | ----- | ------------------------------------------ |
-| Alice | ACME    | admin | All modules + submodules                   |
-| Dave  | ACME    | user  | Inventory + Reports only                   |
-| Bob   | Beta    | admin | All modules                                |
-| Emma  | Beta    | user  | Inventory (View Products) + Monthly Report |
-| Carol | Omega   | admin | All modules                                |
-| Frank | Omega   | user  | Add/View Products + Performance Report     |
+| User  | Company  | Role  | Expected View                              |
+| ----- | -------  | ----- | ------------------------------------------ |
+| Alice | Alpha    | admin | All modules + submodules                   |
+| Dave  | Alpha    | user  | Inventory + Reports only                   |
+| Bob   | Beta     | admin | All modules                                |
+| Emma  | Beta     | user  | Inventory (View Products) + Monthly Report |
+| Carol | Wayne    | admin | All modules                                |
+| Frank | Wayne    | user  | Add/View Products + Performance Report     |
 
 ---
 
 ## 🧩 Theming Example
 
-| Company | Primary Color | Accent Color |
-| ------- | ------------- | ------------ |
-| ACME    | `#3490dc`     | `#ffcc00`    |
-| Beta    | `#e74c3c`     | `#f39c12`    |
-| Omega   | `#2ecc71`     | `#1abc9c`    |
+| Company  | Primary Color   | Accent Color |
+| -------  | -------------   | ------------ |
+| Alpha    | `#1a518dff`     | `#d4af37`    |
+| Beta     | `#003d2e`       | `#a8c686`    |
+| Wayne    | `#000000`       | `#bdb8b8ff`  |
 
 ---
 

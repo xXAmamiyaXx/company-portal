@@ -4,11 +4,11 @@ services:
   # --- PostgreSQL Database ---
   db:
     image: postgres:15-alpine
-    container_name: postgres_db
+    container_name: company_portal_app_postgres_db
     restart: always
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: bangusDevs2025
+      POSTGRES_PASSWORD: samplepass
       POSTGRES_DB: company_portal
     volumes:
       - db_data:/var/lib/postgresql/data
@@ -21,7 +21,7 @@ services:
   backend:
     build:
       context: ./backend
-    container_name: company_portal_backend
+    container_name: company_portal_app_backend
     restart: always
     environment:
       APP_ENV: local
@@ -32,7 +32,7 @@ services:
       DB_PORT: 5432
       DB_DATABASE: company_portal
       DB_USERNAME: postgres
-      DB_PASSWORD: bangusDevs2025
+      DB_PASSWORD: samplepass
       SANCTUM_STATEFUL_DOMAINS: localhost:3000
       SESSION_DOMAIN: localhost
     volumes:
@@ -48,12 +48,10 @@ services:
   frontend:
     build:
       context: ./frontend
-    container_name: company_portal_frontend
+    container_name: company_portal_app_frontend
     restart: always
-    volumes:
-      - ./frontend:/app
     ports:
-      - "3000:3000"
+      - "3000:80"
     depends_on:
       - backend
     networks:
